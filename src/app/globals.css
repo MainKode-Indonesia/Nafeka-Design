@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+    --breakpoint-sm: 375px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1280px;
+}
+
+@utility container {
+    margin-inline: auto;
+    padding-inline: 1rem;
+    @media (width >= 768px) {
+        padding-inline: 2rem;
+    }
+    @media (width >= 1200px) {
+        padding-inline: 4rem;
+    }
+}
+
+@keyframes marquee-left {
+    0% {
+        transform: translate3d(0%, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes marquee-up {
+    0% {
+        transform: translate3d(0, 0%, 0);
+    }
+    100% {
+        transform: translate3d(0, -50%, 0);
+    }
+}
+
+@keyframes marquee-down {
+    0% {
+        transform: translate3d(0, -50%, 0);
+    }
+    100% {
+        transform: translate3d(0, 0%, 0);
+    }
+}
+
+@keyframes float-slow {
+    0%,
+    100% {
+        transform: translate3d(0, 0px, 0) rotate(-3deg);
+    }
+    50% {
+        transform: translate3d(0, -14px, 0) rotate(-1deg);
+    }
+}
+
+@keyframes float-reverse {
+    0%,
+    100% {
+        transform: translate3d(0, 0px, 0) rotate(3deg);
+    }
+    50% {
+        transform: translate3d(0, 14px, 0) rotate(1deg);
+    }
+}
+
+@keyframes float-pointer-a {
+    0%,
+    100% {
+        transform: translate3d(0px, 0px, 0);
+    }
+    50% {
+        transform: translate3d(12px, -10px, 0);
+    }
+}
+
+@keyframes float-pointer-b {
+    0%,
+    100% {
+        transform: translate3d(0px, 0px, 0);
+    }
+    50% {
+        transform: translate3d(-12px, 10px, 0);
+    }
+}
+
+.animate-marquee {
+    animation: marquee-left 28s linear infinite;
+    will-change: transform;
+}
+
+.animate-marquee-fast {
+    animation: marquee-left 22s linear infinite;
+    will-change: transform;
+}
+
+.animate-marquee-up {
+    animation: marquee-up 20s linear infinite;
+    will-change: transform;
+}
+
+.animate-marquee-down {
+    animation: marquee-down 20s linear infinite;
+    will-change: transform;
+}
+
+.animate-float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+    will-change: transform;
+}
+
+.animate-float-reverse {
+    animation: float-reverse 6.5s ease-in-out infinite;
+    will-change: transform;
+}
+
+.animate-float-pointer-a {
+    animation: float-pointer-a 4.5s ease-in-out infinite;
+    will-change: transform;
+}
+
+.animate-float-pointer-b {
+    animation: float-pointer-b 5s ease-in-out infinite;
+    will-change: transform;
+}
